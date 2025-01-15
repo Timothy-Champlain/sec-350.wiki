@@ -2,6 +2,7 @@
 FW should have 3 network adapters set to WAN, DMZ, and LAN respectively. RW should have 1 network adapter set to WAN.
 
 ## Summary
+# Deliverable 1
 In RW I changed my password with `passwd` to the same password as my cyber login, created a new user with `sudo adduser timothy` `sudo usermod -aG sudo timothy` then set hostname with `sudo hostnamectl set-hostname rw01-timothy`. I then royally screwed up the configuration of the internet and had to revert to my snapshot and redo all that.
 
 I verified that the FW's network adapter 1 was set to WAN, adapter 2 to DMZ, and added a new adapter connected to LAN. I then took snapshots of FW and RW before doing anything else. Logging into fw01, I ran the commands `configure` `set system host-name fw01-timothy` `commit` `save` `exit` to set the hostname. Logging out and back in confirmed I did this right. 
