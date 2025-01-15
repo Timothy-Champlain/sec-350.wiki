@@ -1,1 +1,3 @@
-Welcome to the sec-350 wiki!
+# Timothy's NET-150 Tech Journal
+## Labs
+*[[outline]]
