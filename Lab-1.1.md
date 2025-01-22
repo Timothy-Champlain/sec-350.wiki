@@ -3,14 +3,34 @@ FW should have 3 network adapters set to WAN, DMZ, and LAN respectively. RW shou
 
 ## Summary
 ### Deliverable 1
-In RW I changed my password with `passwd` to the same password as my cyber login, created a new user with `sudo adduser timothy` `sudo usermod -aG sudo timothy` then set hostname with `sudo hostnamectl set-hostname rw01-timothy`. I then royally screwed up the configuration of the internet and had to revert to my snapshot and redo all that. **Still working on this**
+In RW I changed my password with `passwd` to the same password as my cyber login, created a new user with `sudo adduser timothy` `sudo usermod -aG sudo timothy` then set hostname with `sudo hostnamectl set-hostname rw01-timothy`. I then royally screwed up the configuration of the internet and had to revert to my snapshot and redo all that. The issue Sam and I eventually found was that I needed to change eth0 to ens160 in the config file, because that was the adapter. We got a screenshot of the web browser connecting to champlain.edu for the deliverable.
 
 ### Deliverable 2
 I verified that the FW's network adapter 1 was set to WAN, adapter 2 to DMZ, and added a new adapter connected to LAN. I then took snapshots of FW and RW before doing anything else. Logging into fw01, I ran the commands `configure` `set system host-name fw01-timothy` `commit` `save` `exit` to set the hostname. Logging out and back in confirmed I did this right. 
 
 Entering configuration again, I ran `show interfaces` and confirmed there were no DHCP addresses. With that, we run `set interfaces ethernet eth0 description SEC350-WAN`, as well as the same command to match eth1 and eth2 with TIMOTHY-DMZ and TIMOTHY-LAN, and commit and save. We then run `set interfaces ethernet [interface] address [IP/mask]` for each interface (IPs were in the spreadsheet: my eth0 (WAN) is 10.0.17.141/24, eth1 (DMZ) is 172.16.50.2/29, my eth2 (LAN) is 172.16.150.2/24). 
 
-We need to set the default gateway and DNS server, and we do so with `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` `set system name-server 10.0.17.2`. 
+We need to set the default gateway and DNS server, and we do so with `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` `set system name-server 10.0.17.2`. With this, we can ping google and get the deliverable.
+
+### Deliverable 3
+We're now setting up our Rocky Web Server. First, we'll change the adapter to DMZ, and then set up our hostname and IP as in this lab: [SYS-255 Lab 03](https://github.com/Timothy-Champlain/SYS-255--SEC-260/wiki/SYS255-Lab03). The Gateway and DNS Server will be our Firewall DMZ connection for now. Set our hostname to web01-timothy, and make a new user (also in that labe). I ran a reboot (systemctl restart network wasn't working), then ifconfig to check my network. My ping to 8.8.8.8 failed, but it's supposed to do that so everything is normal. 
+
+Back in FW, in configure, we run the commands `set nat source rule 10 description "NAT FROM DMZ to WAN"` `set nat source rule 10 outbound-interface eth0` `set nat source rule 10 source address 172.16.50.0/29` (the address is the DMZ network) `set nat source rule 10 translation address masquerade`, then commit and save. Now we can ping 8.8.8.8 but not google.com.
+
+### Deliverable 4
+`set service dns forwarding listen-address 172.16.50.2` `set service dns forwarding allow-from 172.16.50.0/29` `set service dns forwarding system` commit and save. Now we can ping google.com
+
+### Deliverable 5
+
+
+### Deliverable 6
+
+
+### Deliverable 7
+
+
+### Deliverable 8
+
 
 ## Commands
 `commit` `save` **Do this every time you do anything while in configure**
@@ -24,3 +44,5 @@ We need to set the default gateway and DNS server, and we do so with `set protoc
 `set interfaces ethernet eth0 address [IP/mask]` to set the IP of the interface eth0
 
 `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2` `set system name-server 10.0.17.2` to set the default gateway and DNS server at 10.0.17.2
+
+`nmtui` to set up IP and hostname on centos
