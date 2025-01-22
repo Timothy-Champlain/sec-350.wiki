@@ -1,5 +1,5 @@
 ## Configuration
-FW should have 3 network adapters set to WAN, DMZ, and LAN respectively. RW should have 1 network adapter set to WAN.
+FW should have 3 network adapters set to WAN, DMZ, and LAN respectively. RW should have 1 network adapter set to WAN. WEB will be DMZ. LOG will also be DMZ, but we will eventually segment it off.
 
 ## Summary
 ### Deliverable 1
@@ -21,10 +21,13 @@ Back in FW, in configure, we run the commands `set nat source rule 10 descriptio
 `set service dns forwarding listen-address 172.16.50.2` `set service dns forwarding allow-from 172.16.50.0/29` `set service dns forwarding system` commit and save. Now we can ping google.com
 
 ### Deliverable 5
-
+On Log (make sure it's on DMZ), start with the same stuff as deliverable 3 (nmtui, set IP and hostname, make a new user). Grab the screenshots of ifconfig and ping, then go.
 
 ### Deliverable 6
+We need to install and set up httpd on web01. Run `sudo yum install httpd`, then `sudo systemctl enable httpd` `sudo systemctl start httpd`. We can check the status with `systemctl status httpd`. We'll next run `sudo firewall-cmd --get-active zones` to check what zones we have, then `sudo firewall-cmd --zone=public --add-port=80/tcp --permanent` `sudo firewall-cmd --zone=public --add-port=443/tcp --permanent` `sudo firewall-cmd --reload` to open tcp ports 80 and 443.
 
+![{DB7D4AFB-5597-4F69-8862-C31F51EC3B18}](https://github.com/user-attachments/assets/934c3e2e-f3f3-42ad-a172-86697d2bc5c6)
+Do this on RW.
 
 ### Deliverable 7
 
