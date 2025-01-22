@@ -27,13 +27,17 @@ On Log (make sure it's on DMZ), start with the same stuff as deliverable 3 (nmtu
 We need to install and set up httpd on web01. Run `sudo yum install httpd`, then `sudo systemctl enable httpd` `sudo systemctl start httpd`. We can check the status with `systemctl status httpd`. We'll next run `sudo firewall-cmd --get-active zones` to check what zones we have, then `sudo firewall-cmd --zone=public --add-port=80/tcp --permanent` `sudo firewall-cmd --zone=public --add-port=443/tcp --permanent` `sudo firewall-cmd --reload` to open tcp ports 80 and 443.
 
 ![{DB7D4AFB-5597-4F69-8862-C31F51EC3B18}](https://github.com/user-attachments/assets/934c3e2e-f3f3-42ad-a172-86697d2bc5c6)
-Do this on RW.
+Do this on RW. Make sure you change the netplan route to DMZ (the /29 network).
 
 ### Deliverable 7
+We need to add port 514 on TCP and UDP on Log. Fortunately, we just went over something similar last deliverable. `sudo firewall-cmd --get-active zones` `sudo firewall-cmd --zone=public --add-port=514/tcp --permanent` `sudo firewall-cmd --zone=public --add-port=514/udp --permanent` `sudo firewall-cmd --reload`. 
 
+Verify rsyslog is up and running on **log** with `systemctl status rsyslog` (otherwise follow the same steps as installing httpd). Now go into /etc/rsyslog.conf and uncomment the two lines under `# Provides UDP syslog reception` and `# Provides TCP syslog reception` respectively. Restart with `sudo systemctl restart rsyslog`, and then verify that the ports are working with `netstat -tupan | grep 514`. 
+
+We need to install rsyslog on **web** now. Use the sudo yum install, then make a file with `sudo nano /etc/rsyslog.d/sec350.conf` with the singular line `user.notice @172.16.50.5`. Restart the service, then send `logger -t test TESTFROMWEB01TOLOG01`. In log, running `sudo tail -f  /var/log/messages` will display the test message (among other things). 
 
 ### Deliverable 8
-
+This is just a layered ssh from FW->Web->Log
 
 ## Commands
 `commit` `save` **Do this every time you do anything while in configure**
