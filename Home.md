@@ -8,4 +8,6 @@
 
 *[[Lab 2.1]] Standardizing on Time
 
-*[[Lab 2.2]] Syslog Organization on Log01
+*[[Lab 2.2]] Syslog Organization on Log01 (incomplete)
+
+*[[Lab 3.1]] Segmentation
