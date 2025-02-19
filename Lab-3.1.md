@@ -14,4 +14,4 @@ We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set 
 
 Now we need to set up Wazuh. On jump (heretofore referred to as "Wazuh"), edit the `/etc/netplan/00-installer-config.yaml`. Should end up very similar to [this](https://github.com/Timothy-Champlain/sec-350/wiki/Configuring-a-netplan-sucks.-Let's-do-something-about-that), but with 172.16.200.10/28 and 172.16.200.2, then run `sudo netplan apply`. Set the hostname with `sudo hostnamectl set-hostname wazuh-timothy`, and create a new admin user (`sudo adduser timothy` `sudo usermod -aG sudo timothy`). Make sure you do adduser and not useradd, useradd will cause great suffering and you will have to use userdel (there will be no home directory). This works now.
 
-Next, we unplug log01 from life support. I think we need to delete /etc/rsyslog.d/sec350.conf but I'm worried this will cause issues so I'll wait for now. 
+Next, we unplug log01 from life support. We need to delete /etc/rsyslog.d/sec350.conf, and remove a firewall rule (we'll be right back)
