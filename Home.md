@@ -4,6 +4,8 @@
 
 *[[Configuring a netplan sucks. Let's do something about that]]
 
+*[[troubleshooting from lab 2.2 to get rsyslog working]]
+
 *[[Lab 1.1]] Routing and DMZ
 
 *[[Lab 2.1]] Standardizing on Time
