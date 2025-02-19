@@ -1,5 +1,5 @@
 ## Configuration
-Set WKS-01 to LAN, set fw-mgmt to LAN on adapter 1 and MGMT on adapter 2. Put MGMT02 on MGMT
+Set WKS-01 to LAN, set fw-mgmt to LAN on adapter 1 and MGMT on adapter 2. Put MGMT02 on MGMT. Put jump on MGMT (this is Wazuh)
 
 ## Summary
 WKS-01: Creating a new Windows user, setting the hostname, and setting up the IP has never been easier with the power of [copying a lab from an old class](https://github.com/Timothy-Champlain/SYS-255--SEC-260/wiki/SYS255-Lab01).  For the IPv4, we do 172.16.150.50, 255.255.255.0, 172.16.150.2, 172.16.150.2, leave blank (hey this reminds me of the LAN netplan from the other page...)
@@ -10,4 +10,6 @@ In FW-MGMT, we should take a snapshot now. Now go back to lab 1.1 and do deliver
 
 MGMT02 time. Set up the IP, new user, and hostname in the same way as WKS-01.
 
-We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set protocols rip interface eth2` `set protocols rip network 172.16.50.0/29`, and on FW-MGMT, we run `set protocols rip interface eth0` `set protocols rip network 172.16.200.0/28`. Now we have internet access on mgmt02 (but not DNS). 
+We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set protocols rip interface eth2` `set protocols rip network 172.16.50.0/29`, and on FW-MGMT, we run `set protocols rip interface eth0` `set protocols rip network 172.16.200.0/28`. Now we have internet access on mgmt02 (but not DNS, but that's an issue with the whole system). 
+
+Now we need to set up Wazuh. On jump, edit the `/etc/netplan/00-installer-config.yaml`. 
