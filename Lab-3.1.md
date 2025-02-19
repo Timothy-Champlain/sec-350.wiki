@@ -12,4 +12,4 @@ MGMT02 time. Set up the IP, new user, and hostname in the same way as WKS-01.
 
 We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set protocols rip interface eth2` `set protocols rip network 172.16.50.0/29`, and on FW-MGMT, we run `set protocols rip interface eth0` `set protocols rip network 172.16.200.0/28`. Now we have internet access on mgmt02 (but not DNS, but that's an issue with the whole system). 
 
-Now we need to set up Wazuh. On jump, edit the `/etc/netplan/00-installer-config.yaml`. 
+Now we need to set up Wazuh. On jump (heretofore referred to as "Wazuh"), edit the `/etc/netplan/00-installer-config.yaml`. Should end up very similar to [this](https://github.com/Timothy-Champlain/sec-350/wiki/Configuring-a-netplan-sucks.-Let's-do-something-about-that), but with 172.16.200.10/28 and 172.16.200.2. 
