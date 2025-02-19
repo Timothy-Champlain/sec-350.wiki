@@ -10,4 +10,4 @@ In FW-MGMT, we should take a snapshot now. Now go back to lab 1.1 and do deliver
 
 MGMT02 time. Set up the IP, new user, and hostname in the same way as WKS-01.
 
-We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set protocols rip interface eth2` `set protocols rip network 172.16.50.0/29`
+We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set protocols rip interface eth2` `set protocols rip network 172.16.50.0/29`, and on FW-MGMT, we run `set protocols rip interface eth0` `set protocols rip network 172.16.200.0/28`. Now we have internet access on mgmt02 (but not DNS). 
