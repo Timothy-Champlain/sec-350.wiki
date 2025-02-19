@@ -10,4 +10,4 @@ In FW-MGMT, we should take a snapshot now. Now go back to lab 1.1 and do deliver
 
 MGMT02 time. Set up the IP, new user, and hostname in the same way as WKS-01.
 
-## Commands
+We need to set up RIP now on FW01 and FW-MGMT. On FW01, we run (in config) `set protocols rip interface eth2` `set protocols rip network 172.16.50.0/29`
