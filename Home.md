@@ -13,3 +13,5 @@
 *[[Lab 2.2]] Syslog Organization on Log01 (incomplete)
 
 *[[Lab 3.1]] Segmentation
+
+*[[Lab 3.2]] Wazuh
