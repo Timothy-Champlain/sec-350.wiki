@@ -15,3 +15,5 @@
 *[[Lab 3.1]] Segmentation
 
 *[[Lab 3.2]] Wazuh
+
+*[[Lab 4.1]] Network Firewalls 1
