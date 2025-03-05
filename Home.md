@@ -17,3 +17,5 @@
 *[[Lab 3.2]] Wazuh
 
 *[[Lab 4.1]] Network Firewalls 1
+
+*[[Lab 5.1]] Wazuh WAF
