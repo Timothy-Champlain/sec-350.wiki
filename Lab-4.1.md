@@ -10,3 +10,8 @@ To let LAN access DMZ, we need to run `set firewall name LAN-to-DMZ rule 10 acti
 For LAN-to-DMZ to set up SSH for our mgmt box, we need to run `set firewall name LAN-to-DMZ rule 20 action accept` `set firewall name LAN-to-DMZ rule 20 description "allow ssh from mgmt to DMZ"` `set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10` `set firewall name LAN-to-DMZ rule 20 destination port 22` `set firewall name LAN-to-DMZ rule 20 protocol tcp`
 
 We need to set up DNS too, `set firewall name LAN-to-DMZ rule 15 action accept` `set firewall name LAN-to-DMZ rule 15 description "allow DNS from LAN to DMZ"` `set firewall name LAN-to-DMZ rule 15 destination port 53` `set firewall name LAN-to-DMZ rule 15 protocol udp`. Do this for WAN to DMZ too. 
+
+We need to set up fw-mgmt too. After the initial setup (see the first summary), and setting up rule 1 allow established connections, run the following: `set firewall name LAN-to-MGMT rule 10 action accept` `set firewall name LAN-to-MGMT rule 10 description "allow tcp from LAN to Wazuh"` `set firewall name LAN-to-MGMT rule 10 destination address 172.16.200.10` `set firewall name LAN-to-MGMT rule 10 destination port 1514-1515` `set firewall name LAN-to-MGMT rule 10 protocol tcp`
+
+`set firewall name LAN-to-MGMT rule 11 action accept` `set firewall name LAN-to-MGMT rule 11 description "allow connections from mgmt01 to wazuh"` `set firewall name LAN-to-MGMT rule 11 source address 172.16.150.10` `set firewall name LAN-to-MGMT rule 11 destination address 172.16.200.10` `set firewall name LAN-to-MGMT rule 11 destination port 443` `set firewall name LAN-to-MGMT rule 11 protocol tcp`
+
