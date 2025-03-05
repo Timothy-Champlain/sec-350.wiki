@@ -15,3 +15,6 @@ We need to set up fw-mgmt too. After the initial setup (see the first summary), 
 
 `set firewall name LAN-to-MGMT rule 11 action accept` `set firewall name LAN-to-MGMT rule 11 description "allow connections from mgmt01 to wazuh"` `set firewall name LAN-to-MGMT rule 11 source address 172.16.150.10` `set firewall name LAN-to-MGMT rule 11 destination address 172.16.200.10` `set firewall name LAN-to-MGMT rule 11 destination port 443` `set firewall name LAN-to-MGMT rule 11 protocol tcp`
 
+`set firewall name LAN-to-MGMT rule 12 action accept` `set firewall name LAN-to-MGMT rule 12 description "allow ssh connections from mgmt01 to wazuh"` `set firewall name LAN-to-MGMT rule 12 source address 172.16.150.10` `set firewall name LAN-to-MGMT rule 12 destination address 172.16.200.10` `set firewall name LAN-to-MGMT rule 12 destination port 22` `set firewall name LAN-to-MGMT rule 12 protocol tcp`
+
+For MGMT, we need to allow all connections from MGMT-to-LAN and MGMT-to-DMZ. MGMT-to-LAN isn't hard, just `set firewall name MGMT-to-LAN rule 10 action accept` `set firewall name MGMT-to-LAN rule 10 description "all connections from MGMT to LAN"` Not sure exactly how to allow all connections from MGMT-to-DMZ though.
