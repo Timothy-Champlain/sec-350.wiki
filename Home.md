@@ -19,3 +19,7 @@
 *[[Lab 4.1]] Network Firewalls 1
 
 *[[Lab 5.1]] Wazuh WAF
+
+*[[Lab 6.1]]
+
+*[[Firewall configs]]
