@@ -4,16 +4,16 @@
 * `set nat source rule 10 outbound-interface eth0`
 * `set nat source rule 10 source address 172.16.50.0/29`
 * `set nat source rule 10 translation address masquerade`
+* `set nat source rule 20 "LAN to WAN"`
+* `set nat source rule 20 description "NAT FROM LAN to WAN"`
+* `set nat source rule 20 outbound-interface eth0`
+* `set nat source rule 20 source address 172.16.150.0/24`
+* `set nat source rule 20 translation address masquerade`
 * `set nat source rule 30 "MGMT to WAN"`
 * `set nat source rule 30 description "NAT FROM MGMT to WAN"`
 * `set nat source rule 30 outbound-interface eth0`
 * `set nat source rule 30 source address 172.16.200.0/28`
 * `set nat source rule 30 translation address masquerade`
-* `set nat source rule 40 "LAN to WAN"`
-* `set nat source rule 40 description "NAT FROM LAN to WAN"`
-* `set nat source rule 40 outbound-interface eth0`
-* `set nat source rule 40 source address 172.16.150.0/24`
-* `set nat source rule 40 translation address masquerade`
 * **DNS setup**
 * `set service dns forwarding listen-address 172.16.50.2`
 * `set service dns forwarding allow-from 172.16.50.0/29`
@@ -30,15 +30,20 @@
 * **WAN-to-DMZ**
 * `set firewall name WAN-to-DMZ default-action drop`
 * `set firewall name WAN-to-DMZ enable-default-log`
-* `set zone-policy zone DMZ from WAN firewall name DMZ-to-WAN
+* `set zone-policy zone DMZ from WAN firewall name DMZ-to-WAN`
 * `set firewall name WAN-to-DMZ rule 10 action accept`
-* `set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"
+* `set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"`
 * `set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3`
 * `set firewall name WAN-to-DMZ rule 10 destination port 80`
 * `set firewall name WAN-to-DMZ rule 10 protocol TCP`
 * `set firewall name WAN-to-DMZ rule 15 action accept`
 * `set firewall name WAN-to-DMZ rule 15 description "Allow DNS from WAN to DMZ"`
 * `set firewall name WAN-to-DMZ rule 15 destination port 53`
+* `set firewall name WAN-to-DMZ rule 15 protocol udp`
+* `set firewall name WAN-to-DMZ rule 1 action accept`
+* `set firewall name WAN-to-DMZ rule 1 description "Allow established connections"`
+* `set firewall name WAN-to-DMZ rule 1 state established enable`
+* `set firewall name WAN-to-DMZ rule 1 state related enable`
 * **DMZ-to-WAN**
 * `set firewall name DMZ-to-WAN default-action drop`
 * `set firewall name WAN-to-DMZ enable-default-log`
@@ -46,6 +51,9 @@
 * `set firewall name DMZ-to-WAN rule 1 action accept`
 * `set firewall name DMZ-to-WAN rule 1 description "Allow established HTTP back from DMZ to WAN"`
 * `set firewall name DMZ-to-WAN rule 1 state established enable`
+* `set firewall name DMZ-to-WAN rule 999 action accept`
+* `set firewall name DMZ-to-WAN rule 999 description "TEMPORARY RULE FOR SOFTWARE UPDATES"`
+* `set firewall name DMZ-to-WAN rule 999 source address 172.16.50.5`
 * **LAN-to-DMZ**
 * `set firewall name LAN-to-DMZ default-action drop`
 * `set firewall name LAN-to-DMZ enable-default-log`
@@ -59,7 +67,7 @@
 * `set firewall name LAN-to-DMZ rule 10 port 80`
 * `set firewall name LAN-to-DMZ rule 10 protocol tcp`
 * `set firewall name LAN-to-DMZ rule 20 action accept`
-* `set firewall name LAN-to-DMZ rule 20 description "allow ssh from mgmt to DMZ"
+* `set firewall name LAN-to-DMZ rule 20 description "allow ssh from mgmt to DMZ"`
 * `set firewall name LAN-to-DMZ rule 20 source address 172.16.150.10`
 * `set firewall name LAN-to-DMZ rule 20 destination port 22`
 * `set firewall name LAN-to-DMZ rule 20 protocol tcp`
@@ -83,10 +91,14 @@
 * `set firewall name LAN-to-WAN default-action drop`
 * `set firewall name LAN-to-WAN enable-default-log`
 * `set firewall name LAN-to-WAN rule 1 action accept`
+* `set firewall name LAN-to-WAN rule 10 action accept`
+* `set firewall name LAN-to-WAN rule 10 description "Allow outbound internet traffic"`
+* `set firewall name LAN-to-WAN rule 10 source address 172.16.150.0/24`
+* `set firewall name LAN-to-WAN rule 10 protocol all`
 * **WAN-to-LAN**
 * `set firewall name WAN-to-LAN default-action drop`
 * `set firewall name WAN-to-LAN enable-default-log`
 * `set zone-policy zone LAN from WAN firewall name WAN-to-LAN`
 * `set firewall name WAN-to-LAN rule 1 action accept`
 * **HTTP rules**
-* `set http source rule 10 description "Allow HTTP from WAN to DMZ"
+* `set http source rule 10 description "Allow HTTP from WAN to DMZ"`
