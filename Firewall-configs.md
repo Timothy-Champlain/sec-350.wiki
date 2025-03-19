@@ -1,8 +1,8 @@
 * **First firewall nat rule creation**
-* `set nat source rule 10 "DMZ to WAN"
+* `set nat source rule 10 "DMZ to WAN"`
 * `set nat source rule 10 description "NAT FROM DMZ to WAN"`
 * `set nat source rule 10 outbound-interface eth0`
-* `set nat source rule 10 source address 172.16.50.0/29` (DMZ network)
+* `set nat source rule 10 source address 172.16.50.0/29`
 * `set nat source rule 10 translation address masquerade`
 * **DNS setup**
 * `set service dns forwarding listen-address 172.16.50.2`
