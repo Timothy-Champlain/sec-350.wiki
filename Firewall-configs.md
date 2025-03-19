@@ -10,8 +10,8 @@
 * `set service dns forwarding system`
 * `set service dns forwarding name-server`
 * **Additional firewall rules**
-* WAN is eth0, DMZ is eth1, LAN is eth2
-* `set nat source rule 30 "MGMT to WAN"
+* Remember, WAN is eth0, DMZ is eth1, LAN is eth2
+* `set nat source rule 30 "MGMT to WAN"`
 * `set nat source rule 30 description "NAT FROM MGMT to WAN"`
 * `set nat source rule 30 outbound-interface eth0`
 * `set nat source rule 30 source address 172.16.200.0/28`
