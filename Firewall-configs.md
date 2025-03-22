@@ -1,3 +1,13 @@
+## FW-01
+* **setting interfaces**
+* `set interfaces ethernet eth0 description SEC350-WAN`
+* `set interfaces ethernet eth1 description SEC350-DMZ`
+* `set interfaces ethernet eth2 description SEC350-LAN`
+* `set interfaces ethernet eth0 address 10.0.17.141/24`
+* `set interfaces ethernet eth1 address 172.16.50.2/29`
+* `set interfaces ethernet eth2 address 172.16.150.2/24`
+* `set protocols static route 0.0.0.0/0 next hop 10.0.17.2`
+* `set system name-server 10.0.17.2`
 * **nat rules**
 * `set nat source rule 10 "DMZ to WAN"`
 * `set nat source rule 10 description "NAT FROM DMZ to WAN"`
@@ -100,5 +110,17 @@
 * `set firewall name WAN-to-LAN enable-default-log`
 * `set zone-policy zone LAN from WAN firewall name WAN-to-LAN`
 * `set firewall name WAN-to-LAN rule 1 action accept`
-* **HTTP rules**
+* **RIP**
+* `set protocols rip interface eth01
+# HTTP rules
 * `set http source rule 10 description "Allow HTTP from WAN to DMZ"`
+## FW-MGMT
+* **Set interfaces**
+* `set interfaces ethernet eth0 description SEC350-LAN`
+* `set interfaces ethernet eth1 description SEC350-MGMT`
+* `set interfaces ethernet eth0 address 172.16.150.3/24`
+* `set interfaces ethernet eth1 address 172.16.200.2/28`
+* `set protocols static route 0.0.0.0/0 next hop 172.16.150.2`
+* `set system name-server 172.16.150.2`
+* **nat rules**
+* 
