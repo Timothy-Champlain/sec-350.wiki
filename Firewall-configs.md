@@ -1,4 +1,4 @@
-## FW-01
+## FW-01/Edge-02
 ### Setting interfaces
 * `set interfaces ethernet eth0 description SEC350-WAN`
 * `set interfaces ethernet eth1 description SEC350-DMZ`
