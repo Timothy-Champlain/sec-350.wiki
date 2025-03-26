@@ -13,3 +13,5 @@ New firewall rule on edge that allows ssh from WAN to Jump (on DMZ), destination
 Can't get connections from mgmt network to outside, tried making temporary firewall rules on mgmt to allow all connections but that didn't help. (turns out I forgot to run systemctl restart network which was the issue on log). I was able to successfully install wazuh on log, but I can't get to the dashboard from anywhere. 
 
 I elected to use Wazuh from jump for the time being. The only hiccup I ran into for that was a missing firewall rule, otherwise setting up the agent on nginx went fine. Delete the old agent with `sudo /var/ossec/bin/manage_agents`
+
+Need to set up DHCP, but I'm not entirely sure how. 
