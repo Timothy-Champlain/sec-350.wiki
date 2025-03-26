@@ -9,17 +9,14 @@
 * `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
 * `set system name-server 10.0.17.2`
 ### NAT rules
-* `set nat source rule 10 "DMZ to WAN"`
 * `set nat source rule 10 description "NAT FROM DMZ to WAN"`
 * `set nat source rule 10 outbound-interface eth0`
 * `set nat source rule 10 source address 172.16.50.0/29`
 * `set nat source rule 10 translation address masquerade`
-* `set nat source rule 20 "LAN to WAN"`
 * `set nat source rule 20 description "NAT FROM LAN to WAN"`
 * `set nat source rule 20 outbound-interface eth0`
 * `set nat source rule 20 source address 172.16.150.0/24`
 * `set nat source rule 20 translation address masquerade`
-* `set nat source rule 30 "MGMT to WAN"`
 * `set nat source rule 30 description "NAT FROM MGMT to WAN"`
 * `set nat source rule 30 outbound-interface eth0`
 * `set nat source rule 30 source address 172.16.200.0/28`
