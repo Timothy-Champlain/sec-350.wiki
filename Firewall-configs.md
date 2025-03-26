@@ -6,7 +6,7 @@
 * `set interfaces ethernet eth0 address 10.0.17.141/24`
 * `set interfaces ethernet eth1 address 172.16.50.2/29`
 * `set interfaces ethernet eth2 address 172.16.150.2/24`
-* `set protocols static route 0.0.0.0/0 next hop 10.0.17.2`
+* `set protocols static route 0.0.0.0/0 next-hop 10.0.17.2`
 * `set system name-server 10.0.17.2`
 ### NAT rules
 * `set nat source rule 10 "DMZ to WAN"`
