@@ -2,4 +2,5 @@ First step, new network adapter configurations for the new boxes (edge replaces 
 
 When configuring the ubuntu nginx server, I used [this](https://github.com/Timothy-Champlain/sec-350/wiki/Configuring-a-netplan-sucks.-Let's-do-something-about-that) for the config file, changing the LAN stuff to DMZ of course. 
 
-Because traveler02 is a windows machine, we'll use the configurations steps found in [this old lab](https://github.com/Timothy-Champlain/SYS-255--SEC-260/wiki/SYS255-Lab01) but we have to name this traveler-tim because my full name is too many characters -_-. 
+Because traveler02 is a windows machine, we'll use the configurations steps found in [this old lab](https://github.com/Timothy-Champlain/SYS-255--SEC-260/wiki/SYS255-Lab01) but we have to name this traveler-tim because my full name is too many characters -_-
+
