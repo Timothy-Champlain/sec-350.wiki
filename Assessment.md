@@ -7,3 +7,5 @@ Because traveler02 is a windows machine, we'll use the configurations steps foun
 Curl isn't working at the moment and I don't know how to fix it, putting a pin in that.
 
 Also jump is on DMZ now, and Wazuh is supposed to be log.
+
+Can't get connections from mgmt network to outside
