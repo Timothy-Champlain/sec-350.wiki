@@ -14,4 +14,7 @@ Can't get connections from mgmt network to outside, tried making temporary firew
 
 I elected to use Wazuh from jump for the time being. The only hiccup I ran into for that was a missing firewall rule, otherwise setting up the agent on nginx went fine. Delete the old agent with `sudo /var/ossec/bin/manage_agents`
 
-Need to set up DHCP, but I'm not entirely sure how. 
+Need to set up DHCP, and here's how: after setting up the netplan (see link above), run `sudo apt install isc-dhcp-server`, then edit `/etc/dhcp/dhcpd.conf` and edit as shown:
+![{71EDAF90-D342-42B6-8293-C291CB2E98C5}](https://github.com/user-attachments/assets/f37a324d-8926-409e-a65d-7d02df7ca37c)
+
+Next, edit `/etc/default/isc-dhcp-server` and add ens160 to INTERFACESv4="". `sudo systemctl restart isc-dhcp-server.service`. Add a Wazuh agent to DHCP as well.
