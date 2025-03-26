@@ -6,6 +6,8 @@ Because traveler02 is a windows machine, we'll use the configurations steps foun
 
 Curl isn't working at the moment and I don't know how to fix it, putting a pin in that.
 
-Also jump is on DMZ now, and Wazuh is supposed to be log.
+Also jump is on DMZ now, and Wazuh is supposed to be log. 
 
-Can't get connections from mgmt network to outside
+New firewall rule on edge that allows ssh from WAN to Jump (on DMZ), destination address is 172.16.50.4, destination port is 22, protocol is tcp.
+
+Can't get connections from mgmt network to outside, tried making temporary firewall rules on mgmt to allow all connections but that didn't help. 
