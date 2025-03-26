@@ -4,3 +4,4 @@ When configuring the ubuntu nginx server, I used [this](https://github.com/Timot
 
 Because traveler02 is a windows machine, we'll use the configurations steps found in [this old lab](https://github.com/Timothy-Champlain/SYS-255--SEC-260/wiki/SYS255-Lab01) but we have to name this traveler-tim because my full name is too many characters -_-
 
+Curl isn't working at the moment and I don't know how to fix it, putting a pin in that.
