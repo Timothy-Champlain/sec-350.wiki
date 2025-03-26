@@ -42,7 +42,7 @@
 * `set firewall name WAN-to-DMZ rule 10 description "Allow HTTP from WAN to DMZ"`
 * `set firewall name WAN-to-DMZ rule 10 destination address 172.16.50.3`
 * `set firewall name WAN-to-DMZ rule 10 destination port 80`
-* `set firewall name WAN-to-DMZ rule 10 protocol TCP`
+* `set firewall name WAN-to-DMZ rule 10 protocol tcp`
 * `set firewall name WAN-to-DMZ rule 15 action accept`
 * `set firewall name WAN-to-DMZ rule 15 description "Allow DNS from WAN to DMZ"`
 * `set firewall name WAN-to-DMZ rule 15 destination port 53`
