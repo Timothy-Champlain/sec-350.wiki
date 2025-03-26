@@ -47,6 +47,11 @@
 * `set firewall name WAN-to-DMZ rule 15 description "Allow DNS from WAN to DMZ"`
 * `set firewall name WAN-to-DMZ rule 15 destination port 53`
 * `set firewall name WAN-to-DMZ rule 15 protocol udp`
+* `set firewall name WAN-to-DMZ rule 20 action accept`
+* `set firewall name WAN-to-DMZ rule 20 description "allow WAN to SSH to Jump on DMZ"
+* `set firewall name WAN-to-DMZ rule 20 destination address 172.16.50.4`
+* `set firewall name WAN-to-DMZ rule 20 destination port 22`
+* `set firewall name WAN-to-DMZ rule 20 protocol tcp`
 * `set firewall name WAN-to-DMZ rule 1 action accept`
 * `set firewall name WAN-to-DMZ rule 1 description "Allow established connections"`
 * `set firewall name WAN-to-DMZ rule 1 state established enable`
