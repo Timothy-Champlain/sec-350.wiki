@@ -10,4 +10,4 @@ Also jump is on DMZ now, and Wazuh is supposed to be log.
 
 New firewall rule on edge that allows ssh from WAN to Jump (on DMZ), destination address is 172.16.50.4, destination port is 22, protocol is tcp.
 
-Can't get connections from mgmt network to outside, tried making temporary firewall rules on mgmt to allow all connections but that didn't help. 
+Can't get connections from mgmt network to outside, tried making temporary firewall rules on mgmt to allow all connections but that didn't help. (turns out I forgot to run systemctl restart network which was the issue on log). I was able to successfully install wazuh on log, but I can't get to the dashboard from anywhere.
