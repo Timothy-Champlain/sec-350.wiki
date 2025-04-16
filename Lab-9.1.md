@@ -1,0 +1,1 @@
+Enabling RDP on mgmt can be done through the settings, under the system/Remote Desktop. 
