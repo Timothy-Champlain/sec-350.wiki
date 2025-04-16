@@ -25,3 +25,7 @@
 *[[Firewall configs]]
 
 *[[Assessment]]
+
+*[[Lab 9.1]]
+
+*[[Lab 10.1]]
