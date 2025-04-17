@@ -7,7 +7,7 @@ On edge02, we need the following configurations to be added:
 * `set firewall name WAN-to-DMZ rule 20 destination address 172.16.50.4`
 * `set firewall name WAN-to-DMZ rule 20 destination port 22`
 * `set firewall name DMZ-to-LAN rule 10 action accept` (on my box, this is rule 11 bc rule 10 is something else)
-* `set firewall name DMZ-to-LAN rule 10 description "RDP to LAN"
+* `set firewall name DMZ-to-LAN rule 10 description "RDP to LAN"`
 * `set firewall name DMZ-to-LAN rule 10 destination address 172.16.150.3`
 * `set firewall name DMZ-to-LAN rule 10 destination port 3389,3390`
 * `set firewall name DMZ-to-LAN rule 10 protocol tcp_udp`
